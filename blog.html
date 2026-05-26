@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog | Espresso & Echo</title>
+  <link rel="stylesheet" href="Css/style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        Espresso <span class="destaque">&</span> Echo
+      </a>
+      <nav class="nav">
+        <a href="index.html#cafe">Café</a>
+        <a href="index.html#Jogos">Jogos</a>
+        <a href="index.html#Musica">Música</a>
+        <a href="blog.html" class="nav-ativo">Blog</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" style="min-height: 30vh; padding: 3rem 0;">
+    <div class="container">
+      <h1 class="hero-titulo" style="font-size: 2.5rem;">
+        💬 <span class="cor-musica">Blog</span>
+      </h1>
+      <p class="hero-desc">Deixe seu comentário sobre café, jogos ou música!</p>
+    </div>
+  </section>
+
+  <!-- CONTEÚDO -->
+  <section class="secao">
+    <div class="container" style="max-width: 700px;">
+
+      <!-- FORMULÁRIO -->
+      <div class="blog-form">
+        <h3 style="margin-bottom: 1.5rem; color: var(--texto);">Novo comentário</h3>
+        <label class="blog-label">Seu nome</label>
+        <input class="blog-input" type="text" id="blog-nome" placeholder="Ex: Marco">
+        <label class="blog-label">Mensagem</label>
+        <textarea class="blog-input" id="blog-msg" rows="4"
+          placeholder="O que você acha de..."></textarea>
+        <button class="btn" id="btn-enviar" onclick="enviarComentario()">
+          Enviar comentário
+        </button>
+      </div>
+
+      <!-- LISTA DE COMENTÁRIOS -->
+      <div id="comentarios-lista" style="margin-top: 3rem;">
+        <p style="color: var(--texto-muted)">Carregando comentários...</p>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    const SUPABASE_URL = 'https://ietnjefujvsdegpqktyg.supabase.co'
+    const SUPABASE_KEY = 'sb_publishable_386D_3u_foRnegzS0hWehA_Mv1msTi6'
+
+    async function carregarComentarios() {
+      try {
+        const res = await fetch(
+          `${SUPABASE_URL}/rest/v1/comentarios?order=created_at.desc`,
+          { headers: {
+              'apikey': SUPABASE_KEY,
+              'Authorization': `Bearer ${SUPABASE_KEY}`
+          }}
+        )
+        const dados = await res.json()
+        const lista = document.getElementById('comentarios-lista')
+
+        if (!dados.length) {
+          lista.innerHTML = '<p style="color:var(--texto-muted)">Nenhum comentário ainda. Seja o primeiro!</p>'
+          return
+        }
+
+        lista.innerHTML = dados.map(c => `
+          <div class="comentario-card">
+            <div class="comentario-header">
+              <span class="comentario-nome">${c.nome}</span>
+              <span class="comentario-data">${new Date(c.created_at).toLocaleDateString('pt-BR')}</span>
+            </div>
+            <p class="comentario-msg">${c.mensagem}</p>
+          </div>
+        `).join('')
+      } catch(e) {
+        document.getElementById('comentarios-lista').innerHTML =
+          '<p style="color:var(--texto-muted)">Erro ao carregar comentários.</p>'
+      }
+    }
+
+    async function enviarComentario() {
+      const nome     = document.getElementById('blog-nome').value.trim()
+      const mensagem = document.getElementById('blog-msg').value.trim()
+
+      if (!nome || !mensagem) {
+        alert('Preencha seu nome e a mensagem!')
+        return
+      }
+
+      const btn = document.getElementById('btn-enviar')
+      btn.textContent = 'Enviando...'
+      btn.disabled = true
+
+      await fetch(`${SUPABASE_URL}/rest/v1/comentarios`, {
+        method: 'POST',
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Authorization': `Bearer ${SUPABASE_KEY}`,
+          'Content-Type': 'application/json',
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify({ nome, mensagem })
+      })
+
+      document.getElementById('blog-nome').value = ''
+      document.getElementById('blog-msg').value  = ''
+      btn.textContent = 'Enviar comentário'
+      btn.disabled    = false
+
+      carregarComentarios()
+    }
+
+    carregarComentarios()
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espresso & Echo</title>
+  <link rel="stylesheet" href="Css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        Espresso <span class="destaque">&</span> Echo
+      </a>
+      <nav class="nav">
+        <a href="#cafe">Café</a>
+        <a href="#Jogos">Jogos</a>
+        <a href="#Musica">Música</a>
+        <a href="blog.html">Blog</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <p class="hero-tag">☕ Café · 🎮 Jogos · 🎵 Música</p>
+      <h1 class="hero-titulo">
+        Bem-vindo ao <br>
+        <span class="cor-cafe">Espresso</span>
+        <span class="cor-musica">&</span>
+        <span class="cor-jogos">Echo</span>
+      </h1>
+      <p class="hero-desc">
+        Um espaço sobre as três coisas que tornam o dia melhor:
+        uma boa xícara, uma boa partida e uma boa playlist.
+      </p>
+      <a href="#cafe" class="btn">explorar ↓</a>
+    </div>
+  </section>
+
+  <section class="secao now-playing">
+    <div class="container">
+      <p class="secao-sub">O que estou ouvindo agora</p>
+      <div class="player">
+        <div class="disco-wrapper">
+          <div class="disco">
+            <div class="disco-centro"></div>
+          </div>
+        </div>
+        <div class="player-info">
+          <span class="player-genero" id="genero">Lo-fi Hip Hop</span>
+          <h2 class="player-musica" id="musica">Rainy Night Study</h2>
+          <p class="player-artista" id="artista">ChilledCow</p>
+          <div class="player-barra">
+            <div class="player-progresso" id="progresso"></div>
+          </div>
+          <div class="player-controles">
+            <button class="ctrl-btn" onclick="anterior()">⏮</button>
+            <button class="ctrl-btn ctrl-play" onclick="togglePlay()">⏸</button>
+            <button class="ctrl-btn" onclick="proxima()">⏭</button>
+          </div>
+          <div class="generos">
+            <button class="gen-btn ativo" onclick="trocarGenero(0)">Lo-fi</button>
+            <button class="gen-btn" onclick="trocarGenero(1)">Rock</button>
+            <button class="gen-btn" onclick="trocarGenero(2)">Trilhas</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="cafe">
+    <div class="container">
+      <h2 class="secao-titulo cor-cafe">☕ Café</h2>
+      <p class="secao-sub">O que estou bebendo agora</p>
+      <div class="cards" id="cards-cafe">
+        <div class="card">
+          <span class="card-emoji">☕</span>
+          <h3>Espresso Duplo</h3>
+          <p>O clássico. Sem ele o dia não começa.</p>
+        </div>
+        <div class="card">
+          <span class="card-emoji">🧋</span>
+          <h3>Cold Brew</h3>
+          <p>Para os dias quentes. 12h de extração.</p>
+        </div>
+        <div class="card">
+          <span class="card-emoji">🫖</span>
+          <h3>Aeropress</h3>
+          <p>O método favorito para experimentar.</p>
+        </div>
+      </div>
+      <button class="btn-add" onclick="abrirModal('cafe')">+ Adicionar</button>
+    </div>
+  </section>
+
+  <section class="secao secao-alt" id="Jogos">
+    <div class="container">
+      <h2 class="secao-titulo cor-jogos">🎮 Jogos</h2>
+      <p class="secao-sub">O que estou jogando agora</p>
+      <div class="cards" id="cards-jogos">
+        <div class="card">
+          <span class="card-emoji">🗡️</span>
+          <h3>RPG</h3>
+          <p>Histórias que duram centenas de horas.</p>
+        </div>
+        <div class="card">
+          <span class="card-emoji">🏎️</span>
+          <h3>Corrida</h3>
+          <p>Adrenalina pura nas pistas.</p>
+        </div>
+        <div class="card">
+          <span class="card-emoji">🧩</span>
+          <h3>Puzzle</h3>
+          <p>Para acalmar a mente com café na mão.</p>
+        </div>
+      </div>
+      <button class="btn-add" onclick="abrirModal('jogos')">+ Adicionar</button>
+    </div>
+  </section>
+
+  <section class="secao" id="Musica">
+    <div class="container">
+      <h2 class="secao-titulo cor-musica">🎵 Música</h2>
+      <p class="secao-sub">O que estou ouvindo agora</p>
+      <div class="cards" id="cards-musica">
+        <div class="card">
+          <span class="card-emoji">🎸</span>
+          <h3>Rock</h3>
+          <p>Para os momentos de energia total.</p>
+        </div>
+        <div class="card">
+          <span class="card-emoji">🎹</span>
+          <h3>Lo-fi</h3>
+          <p>O som perfeito para codar e tomar café.</p>
+        </div>
+        <div class="card">
+          <span class="card-emoji">🎧</span>
+          <h3>Trilhas de Jogo</h3>
+          <p>Quando a música e o jogo viram um só.</p>
+        </div>
+      </div>
+      <button class="btn-add" onclick="abrirModal('musica')">+ Adicionar</button>
+    </div>
+  </section>
+
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <h3 class="modal-titulo">Novo Card</h3>
+      <label>Emoji</label>
+      <input type="text" id="input-emoji" placeholder="☕" maxlength="2">
+      <label>Título</label>
+      <input type="text" id="input-titulo" placeholder="Ex: Espresso">
+      <label>Descrição</label>
+      <input type="text" id="input-desc" placeholder="Ex: O clássico de sempre">
+      <div class="modal-btns">
+        <button class="btn-cancelar" onclick="fecharModal()">Cancelar</button>
+        <button class="btn-salvar" onclick="salvarCard()">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="Js/main.js"></script>
+</body>
+</html>
